@@ -1,0 +1,8 @@
+{
+  "scope": "pprof 性能分析样本读取器，校验采样周期与最小有效样本数（>=3），汇总总耗时与最大异常慢样本。",
+  "domain": "采样周期、样本数与含显著慢样本序列共 32 组 pprof 读取校验。",
+  "mutant": [
+    "    if period_ns <= 0 || values.len < 3 {",
+    "    if period_ns <= 0 || values.len < 1 {"
+  ]
+}
