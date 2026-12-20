@@ -10,5 +10,9 @@ fn main() {
     let bad = perf_pprof::parse_profile(1000, short[..]);
     assert(!bad.ok && bad.rc == 1);
     assert(perf_pprof::pprof_diagnostic(bad.rc) == "invalid pprof sampling period or insufficient samples (<3)");
+    assert(perf_pprof::pprof_diagnostic(99) == "negative pprof sample duration");
+    let neg = [100, -1, 100];
+    let e2 = perf_pprof::parse_profile(1000, neg[..]);
+    assert(!e2.ok && e2.rc == 2);
     print("E2E OK");
 }
