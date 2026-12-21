@@ -11,13 +11,13 @@ struct ProfileSummary {
     max_ns:   i64  = 0,
 }
 
-fn pprof_diagnostic(rc: i64) -> const u8[:] {
+inline fn pprof_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid pprof sampling period or insufficient samples (<3)"; }
     return "negative pprof sample duration";
 }
 
-fn parse_profile(period_ns: i64, values: const i64[:]) -> ProfileSummary {
+inline fn parse_profile(period_ns: i64, values: const i64[:]) -> ProfileSummary {
     if period_ns <= 0 || values.len < 3 {
         return ProfileSummary { ok: false, rc: 1, .. };
     }
